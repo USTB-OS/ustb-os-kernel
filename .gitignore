@@ -7,7 +7,6 @@ user/build/**
 user/Cargo.lock
 
 user/rust/target/**
-user/rust/Cargo.lock
 user/c/*.o
 user/build
 
