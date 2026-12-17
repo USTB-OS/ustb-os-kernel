@@ -1,9 +1,6 @@
 {
     "name": "USTB OS Kernel",
-    "build": {
-        "dockerfile": "Dockerfile"
-    },
-    "remoteUser": "vscode",
+    "image": "wamingmo/ustb-os:1.1",
     "customizations": {
         "vscode": {
             "extensions": ["rust-lang.rust-analyzer"]
