@@ -1,0 +1,4 @@
+# 整个仓库禁止换行符转换,保持字节原样。
+# 这样在 Windows 上 checkout 时不会把 LF 转成 CRLF,
+# 避免 cargo vendor 校验、Makefile、shell 脚本等因换行符出错。
+* -text

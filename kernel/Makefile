@@ -4,6 +4,9 @@ TARGET := riscv64gc-unknown-none-elf
 KERNEL := target/riscv64gc-unknown-none-elf/release/kernel
 FS_IMG := ../user/build/fs.img
 
+.DEFAULT_GOAL := build
+
+# This may use net to install dependences although they are included in vendor
 env:
 	(rustup target list | grep "$(TARGET) (installed)") || rustup target add $(TARGET)
 	cargo install cargo-binutils
@@ -16,7 +19,7 @@ kernel:
 user:
 	@cd ../user && make build
 
-build: env user kernel fs-img
+build: user kernel fs-img
 
 fs-img: 
 	@make -C ../user build 
