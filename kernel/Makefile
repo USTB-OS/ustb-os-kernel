@@ -3,6 +3,9 @@ MODE := release
 TARGET := riscv64gc-unknown-none-elf
 KERNEL := target/riscv64gc-unknown-none-elf/release/kernel
 
+.DEFAULT_GOAL := build
+
+# Run env explicitly to install tools that may require network access.
 env:
 	(rustup target list | grep "$(TARGET) (installed)") || rustup target add $(TARGET)
 	cargo install cargo-binutils
@@ -15,7 +18,7 @@ kernel:
 user:
 	@cd ../user && make build
 
-build: env user kernel
+build: user kernel
 
 QEMU_EXEC = qemu-system-riscv64 -machine virt \
 			-kernel ${KERNEL} \
